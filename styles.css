@@ -1,0 +1,286 @@
+/* --- Глобальні налаштування --- */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap');
+
+:root {
+    /* Кольори з дизайну */
+    --color-bg: #0f1424;
+    --color-card: #1c1f4a;
+    --color-card-active: #34397b;
+    --color-card-user: #5847ea;
+    --color-text-dim: #bdc1ff;
+    --color-text: #ffffff;
+    
+    /* Кольори для карток */
+    --color-work: #ff8c66;
+    --color-play: #56c2e6;
+    --color-study: #ff5c7c;
+    --color-exercise: #4acf81;
+    --color-social: #7536d3;
+    --color-self-care: #f1c65b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* --- Контейнер Дашборду --- */
+.dashboard-container {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 30px;
+}
+
+/* --- 1. Картка Користувача --- */
+.user-card {
+    background-color: var(--color-card);
+    border-radius: 15px;
+    /* User-card займає 2 рядки сітки на десктопі */
+    grid-row: 1 / 3;
+}
+
+.user-card__info {
+    background-color: var(--color-card-user);
+    border-radius: 15px;
+    padding: 35px 30px;
+    height: 70%; /* Більшу частину картки займає інфо */
+}
+
+.user-card__avatar {
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--color-text);
+    border-radius: 50%;
+    margin-bottom: 30px;
+}
+
+.user-card__pre-title {
+    font-size: 0.9rem;
+    color: var(--color-text-dim);
+    margin-bottom: 5px;
+}
+
+.user-card__name {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+.user-card__nav {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    gap: 15px;
+}
+
+.user-card__nav-item {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.1rem;
+    color: var(--color-text-dim);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Стан наведення (Hover) */
+.user-card__nav-item:hover {
+    color: var(--color-text);
+}
+
+.user-card__nav-item.active {
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+/* --- 2. Сітка Статистики --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* --- Картка Статистики (Спільний стиль) --- */
+.stat-card {
+    border-radius: 15px;
+    overflow: hidden; /* Ховаємо верхню частину, що виступає */
+    padding-top: 45px; /* Створюємо простір для кольорової плашки */
+    position: relative;
+    /* Динамічно встановлюємо колір фону плашки */
+    background-color: var(--bg-color, var(--color-card));
+    /* Додаємо іконку */
+    background-image: var(--bg-icon);
+    background-repeat: no-repeat;
+    background-position: top -10px right 20px;
+    background-size: 70px;
+}
+
+/* Специфічні кольори та іконки для кожної картки */
+.stat-card--work {
+    --bg-color: var(--color-work);
+    --bg-icon: url('https://svgshare.com/i/18At.svg'); /* Використовую онлайн SVG, щоб не завантажувати */
+}
+.stat-card--play {
+    --bg-color: var(--color-play);
+    --bg-icon: url('https://svgshare.com/i/18Bw.svg');
+}
+.stat-card--study {
+    --bg-color: var(--color-study);
+    --bg-icon: url('https://svgshare.com/i/18Au.svg');
+}
+.stat-card--exercise {
+    --bg-color: var(--color-exercise);
+    --bg-icon: url('https://svgshare.com/i/18Bi.svg');
+}
+.stat-card--social {
+    --bg-color: var(--color-social);
+    --bg-icon: url('https://svgshare.com/i/18As.svg');
+}
+.stat-card--self-care {
+    --bg-color: var(--color-self-care);
+    --bg-icon: url('https://svgshare.com/i/18C1.svg');
+}
+
+
+.stat-card__content {
+    background-color: var(--color-card);
+    border-radius: 15px;
+    padding: 25px 30px;
+    position: relative;
+    z-index: 2; /* Має бути вище фону */
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+/* Стан наведення (Hover) */
+.stat-card__content:hover {
+    background-color: var(--color-card-active);
+}
+
+.stat-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.stat-card__title {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.stat-card__menu {
+    cursor: pointer;
+}
+
+.stat-card__time {
+    font-size: 3.5rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.stat-card__previous {
+    color: var(--color-text-dim);
+    font-size: 0.9rem;
+}
+
+
+/* --- АДАПТИВНІСТЬ (Responsive Design) --- */
+
+/* Планшет (Tablet) */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        /* Змінюємо на 1 колонку */
+        grid-template-columns: 1fr;
+    }
+    .user-card {
+        grid-row: auto; /* Скидаємо */
+    }
+    .user-card__info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        height: auto;
+    }
+    .user-card__avatar {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 0;
+    }
+    .user-card__name {
+        font-size: 2rem;
+    }
+    .user-card__nav {
+        flex-direction: row; /* Горизонтальне меню */
+        justify-content: space-around;
+    }
+    .stats-grid {
+        /* Можна залишити 3, або змінити на 2 */
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .stat-card__time {
+        font-size: 3rem;
+    }
+}
+
+/* Мобільний (Mobile) */
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+    .dashboard-container {
+        gap: 20px;
+    }
+    .stats-grid {
+        /* 1 колонка */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .user-card__info {
+        padding: 25px;
+    }
+    .user-card__avatar {
+        width: 60px;
+        height: 60px;
+    }
+     .user-card__name {
+        font-size: 1.5rem;
+    }
+    .user-card__nav {
+        padding: 20px;
+        justify-content: space-between;
+    }
+    .user-card__nav-item {
+        font-size: 1rem;
+    }
+
+    /* На мобільному змінюємо вигляд картки */
+    .stat-card__body {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: -10px; /* Компенсуємо відступ заголовка */
+    }
+     .stat-card__time {
+        font-size: 2rem;
+        margin-bottom: 0;
+    }
+    .stat-card__header {
+        margin-bottom: 5px;
+    }
+}
